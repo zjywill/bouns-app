@@ -27,21 +27,13 @@ const chartData = computed(() => {
       {
         data: props.data.map(item => item.value),
         backgroundColor: [
-          'rgba(249, 115, 22, 0.8)',  // Orange
-          'rgba(59, 130, 246, 0.8)',  // Blue
-          'rgba(168, 85, 247, 0.8)',  // Purple
-          'rgba(34, 197, 94, 0.8)',   // Green
-          'rgba(236, 72, 153, 0.8)',  // Pink
+          'rgba(255, 255, 255, 0.95)',
+          'rgba(255, 255, 255, 0.7)',
+          'rgba(255, 255, 255, 0.5)',
         ],
-        borderColor: [
-          'rgba(249, 115, 22, 1)',
-          'rgba(59, 130, 246, 1)',
-          'rgba(168, 85, 247, 1)',
-          'rgba(34, 197, 94, 1)',
-          'rgba(236, 72, 153, 1)',
-        ],
-        borderWidth: 2,
-        hoverOffset: 10,
+        borderColor: 'transparent',
+        borderWidth: 0,
+        hoverOffset: 4,
       },
     ],
   };
@@ -51,29 +43,29 @@ const chartOptions = computed(() => {
   return {
     responsive: true,
     maintainAspectRatio: true,
-    cutout: '65%',
+    cutout: '70%',
     plugins: {
       legend: {
         display: false,
       },
       tooltip: {
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        backgroundColor: 'rgba(0, 0, 0, 0.9)',
         titleFont: {
           size: 14,
-          family: 'Inter',
+          weight: '600',
         },
         bodyFont: {
           size: 13,
-          family: 'Inter',
         },
         padding: 12,
         cornerRadius: 8,
+        displayColors: false,
         callbacks: {
           label: function(context) {
             const value = context.raw;
             const total = context.dataset.data.reduce((a, b) => a + b, 0);
             const percentage = ((value / total) * 100).toFixed(1);
-            return ` ${value.toLocaleString('zh-CN', { minimumFractionDigits: 2 })} 元 (${percentage}%)`;
+            return ` ¥${value.toLocaleString('zh-CN', { minimumFractionDigits: 2 })} (${percentage}%)`;
           },
         },
       },
@@ -81,15 +73,15 @@ const chartOptions = computed(() => {
     animation: {
       animateScale: true,
       animateRotate: true,
-      duration: 1000,
-      easing: 'easeOutQuart',
+      duration: 600,
+      easing: 'easeOutCubic',
     },
   };
 });
 </script>
 
 <template>
-  <div class="relative w-full h-64">
+  <div class="relative w-full h-56">
     <Doughnut
       v-if="data.length > 0"
       :data="chartData"
@@ -97,9 +89,9 @@ const chartOptions = computed(() => {
     />
     <div
       v-else
-      class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-600"
+      class="absolute inset-0 flex items-center justify-center text-muted-foreground"
     >
-      <span class="text-sm">暂无数据</span>
+      <span class="text-sm font-medium">暂无数据</span>
     </div>
   </div>
 </template>

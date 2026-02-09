@@ -13,7 +13,7 @@ const props = defineProps({
   },
   color: {
     type: String,
-    default: 'from-orange-500 to-amber-500',
+    default: 'bg-white',
   },
   height: {
     type: String,
@@ -31,16 +31,16 @@ watch(
   () => props.value,
   (newValue) => {
     if (props.animated) {
-      const duration = 1000;
+      const duration = 400;
       const startTime = performance.now();
       const startProgress = progress.value;
 
       const animate = (currentTime) => {
         const elapsed = currentTime - startTime;
         const progressRatio = Math.min(elapsed / duration, 1);
-        const easeOutQuart = 1 - Math.pow(1 - progressRatio, 4);
+        const easeOut = 1 - Math.pow(1 - progressRatio, 3);
 
-        progress.value = startProgress + (newValue - startProgress) * easeOutQuart;
+        progress.value = startProgress + (newValue - startProgress) * easeOut;
 
         if (progressRatio < 1) {
           requestAnimationFrame(animate);
@@ -61,16 +61,14 @@ const percentage = computed(() => {
 </script>
 
 <template>
-  <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden" :class="height">
+  <div
+    class="w-full bg-white/20 rounded-full overflow-hidden"
+    :class="height"
+  >
     <div
-      class="h-full bg-gradient-to-r transition-all duration-1000 ease-out rounded-full"
+      class="h-full rounded-full transition-all duration-300"
       :class="color"
       :style="{ width: `${percentage}%` }"
-    >
-      <div
-        v-if="animated"
-        class="h-full w-full animate-shimmer"
-      ></div>
-    </div>
+    />
   </div>
 </template>
